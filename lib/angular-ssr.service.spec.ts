@@ -1,3 +1,4 @@
+import { EventEmitter } from 'node:events';
 import { REQUEST, REQUEST_CONTEXT } from '@angular/core';
 import { AngularAppEngine } from '@angular/ssr';
 import { AngularNodeAppEngine, CommonEngine } from '@angular/ssr/node';
@@ -36,7 +37,7 @@ const createCommonEngine = (): CommonEngine & { render: ReturnType<typeof vi.fn>
 };
 
 const createMockRequest = (overrides: Partial<Request> = {}): Request =>
-  ({
+  Object.assign(new EventEmitter(), {
     method: 'GET',
     protocol: 'http',
     get: vi.fn((header: string) => {
@@ -48,7 +49,8 @@ const createMockRequest = (overrides: Partial<Request> = {}): Request =>
     originalUrl: '/test-page',
     url: '/test-page',
     // `socket` and `headers.host` are required by
-    // `createWebRequestFromNodeRequest` from `@angular/ssr/node`.
+    // `createWebRequestFromNodeRequest` from `@angular/ssr/node`, which also
+    // listens for `aborted` and `close` on the request since Angular 22.3.
     socket: {},
     headers: {
       host: 'localhost:3000',

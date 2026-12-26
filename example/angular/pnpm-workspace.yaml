@@ -3,3 +3,8 @@ onlyBuiltDependencies:
   - esbuild
   - lmdb
   - msgpackr-extract
+
+# @angular-devkit/build-angular pins http-proxy-middleware 4.2.1 exactly, which
+# has a high severity advisory fixed in 4.2.2. Remove once the pin moves.
+overrides:
+  '@angular-devkit/build-angular>http-proxy-middleware': ^4.2.2

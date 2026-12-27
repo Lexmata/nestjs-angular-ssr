@@ -2,3 +2,7 @@ packages:
   - "."
   - "example"
 
+# vitest 4.1 accepts vite 8, whose rolldown parser rejects the TypeScript
+# decorators the specs use; keep it on the patched vite 7 line.
+overrides:
+  'vitest>vite': ^7.3.8

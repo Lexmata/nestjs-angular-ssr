@@ -1,4 +1,5 @@
-import { createCache } from 'cache-manager';
+import { CACHE_MANAGER, CacheModule } from '@nestjs/cache-manager';
+import { Test } from '@nestjs/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NestCacheStorage } from './nest-cache-storage';
 import type { CacheEntry } from '../interfaces';
@@ -18,10 +19,9 @@ describe('NestCacheStorage', () => {
   let cache: Cache;
   let storage: NestCacheStorage;
 
-  beforeEach(() => {
-    // cache-manager v7 returns a bare `Cache` instance; that matches the
-    // token @nestjs/cache-manager re-exports.
-    cache = createCache();
+  beforeEach(async () => {
+    const module = await Test.createTestingModule({ imports: [CacheModule.register()] }).compile();
+    cache = module.get<Cache>(CACHE_MANAGER);
     storage = new NestCacheStorage(cache);
   });
 

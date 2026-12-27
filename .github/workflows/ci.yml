@@ -146,3 +146,35 @@ jobs:
           path: dist/
           retention-days: 7
 
+  example:
+    name: Example app
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the library
+        run: pnpm build
+
+      - name: Build the Nest app
+        run: pnpm --dir example build:nest
+
+      - name: Install the Angular app
+        run: pnpm --dir example/angular install --frozen-lockfile
+
+      - name: Build the Angular app
+        run: pnpm --dir example build:angular

@@ -328,7 +328,7 @@ describe('AngularSSRService', () => {
       const request = createMockRequest({
         originalUrl: undefined,
         url: undefined,
-      } as unknown as Partial<Request>);
+      });
       await service.render(request, createMockResponse());
 
       const fetchRequest = engine.handle.mock.calls[0][0] as { url: string };
@@ -344,7 +344,7 @@ describe('AngularSSRService', () => {
           accept: 'text/html',
           'x-empty': undefined,
         },
-      } as unknown as Partial<Request>);
+      });
       await service.render(request, createMockResponse());
 
       const fetchRequest = engine.handle.mock.calls[0][0] as { headers: Headers };
@@ -551,7 +551,7 @@ describe('AngularSSRService', () => {
       await service.render(
         createMockRequest({
           get: vi.fn(),
-        } as unknown as Partial<Request>),
+        }),
         createMockResponse(),
       );
 
@@ -564,7 +564,7 @@ describe('AngularSSRService', () => {
         createMockRequest({
           originalUrl: undefined,
           url: undefined,
-        } as unknown as Partial<Request>),
+        }),
         createMockResponse(),
       );
 

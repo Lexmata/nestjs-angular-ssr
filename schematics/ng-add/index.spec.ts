@@ -358,6 +358,60 @@ describe('ng-add schematic', () => {
     expect(config).toContain(DIST_DEMO_BROWSER_ASSERTION);
   });
 
+  it.each([
+    ['has no projects', { projects: {} }],
+    ['has a project without build options', { projects: { demo: {} } }],
+    [
+      'has an outputPath object without a base',
+      { projects: { demo: { architect: { build: { options: { outputPath: {} } } } } } },
+    ],
+  ])('falls back to Angular defaults when angular.json %s', async (_name, angularJson) => {
+    const tree = bareNestProject();
+    tree.create(ANGULAR_JSON_PATH, JSON.stringify(angularJson));
+
+    const result = await runner.runSchematic('ng-add', {}, tree);
+    const config = result.readContent(CONFIG_PATH);
+    expect(config).toContain(DIST_BROWSER_ASSERTION);
+    expect(config).toContain(DIST_SERVER_BUNDLE_ASSERTION);
+  });
+
+  it('uses the default module path when nest-cli.json names no sourceRoot', async () => {
+    const tree = bareNestProject();
+    tree.create(NEST_CLI_PATH, JSON.stringify({}));
+
+    const result = await runner.runSchematic('ng-add', {}, tree);
+    expect(result.readContent(APP_MODULE_PATH)).toContain(WIRED_ASSERTION);
+  });
+
+  it('wires the module in a project without a package.json', async () => {
+    const tree = new UnitTestTree(Tree.empty());
+    tree.create(APP_MODULE_PATH, BASE_MODULE);
+
+    const result = await runner.runSchematic('ng-add', {}, tree);
+    expect(result.readContent(APP_MODULE_PATH)).toContain(WIRED_ASSERTION);
+    expect(result.exists(PACKAGE_JSON_PATH)).toBe(false);
+  });
+
+  it('rejects when no class carries a @Module({...}) decorator with an object literal', async () => {
+    const tree = bareNestProject(`const config = {};
+
+class Undecorated {}
+
+@sealed
+class BareDecorator {}
+
+@Injectable()
+class OtherDecorator {}
+
+@Module(config)
+export class AppModule {}
+`);
+
+    await expect(runner.runSchematic('ng-add', {}, tree)).rejects.toThrow(
+      /Could not find a @Module/,
+    );
+  });
+
   it('documents the known limitation: a bare "AngularSSRModule" substring (e.g. in a comment) suppresses wiring', async () => {
     const tree = await runner.runSchematic(
       'ng-add',

@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "build": "pnpm build:angular && pnpm build:nest",
-    "build:angular": "cd angular && ng build",
+    "build:angular": "pnpm --dir angular build",
     "build:nest": "nest build",
     "start": "node dist/main.js",
     "start:dev": "nest start --watch",
@@ -14,16 +14,16 @@
   },
   "dependencies": {
     "@angular/ssr": "^22.1.4",
-    "@nestjs/common": "^10.0.0",
-    "@nestjs/core": "^11.2.1",
-    "@nestjs/platform-express": "^10.0.0",
+    "@nestjs/common": "^11.2.15",
+    "@nestjs/core": "^11.2.15",
+    "@nestjs/platform-express": "^11.2.15",
     "@lexmata/nestjs-angular-ssr": "workspace:*",
-    "express": "^4.21.0",
+    "express": "^5.2.1",
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.8.0"
   },
   "devDependencies": {
-    "@nestjs/cli": "^10.0.0",
+    "@nestjs/cli": "^12.1.0",
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
     "typescript": "^5.6.0"

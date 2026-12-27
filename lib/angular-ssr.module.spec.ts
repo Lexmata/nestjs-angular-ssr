@@ -173,7 +173,7 @@ describe('AngularSSRModule', () => {
       };
       mockConsumer = {
         apply: vi.fn().mockReturnValue(applyResult),
-      } as unknown as MiddlewareConsumer;
+      };
     });
 
     it('applies the static file middleware', () => {

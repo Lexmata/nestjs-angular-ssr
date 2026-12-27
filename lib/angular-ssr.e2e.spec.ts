@@ -50,7 +50,8 @@ describe('AngularSSRModule (e2e wildcard routing)', () => {
   let baseUrl: string;
 
   beforeAll(async () => {
-    app = await NestFactory.create(E2EAppModule, { logger: ['error', 'warn'] });
+    app = await NestFactory.create(E2EAppModule);
+    app.useLogger(['error', 'warn']);
     await app.listen(0);
     const server = app.getHttpServer() as { address: () => AddressInfo };
     const port = server.address().port;
@@ -123,7 +124,8 @@ describe('AngularSSRModule (static asset serving)', () => {
     // eslint-disable-next-line @typescript-eslint/no-extraneous-class -- nest module token
     class StaticE2EModule {}
 
-    app = await NestFactory.create(StaticE2EModule, { logger: ['error', 'warn'] });
+    app = await NestFactory.create(StaticE2EModule);
+    app.useLogger(['error', 'warn']);
     await app.listen(0);
     const server = app.getHttpServer() as { address: () => AddressInfo };
     const port = server.address().port;
@@ -194,9 +196,8 @@ describe('AngularSSRModule (static assets via ExpressAdapter)', () => {
     class AdapterE2EModule {}
 
     const expressApp = express();
-    app = await NestFactory.create(AdapterE2EModule, new ExpressAdapter(expressApp), {
-      logger: ['error', 'warn'],
-    });
+    app = await NestFactory.create(AdapterE2EModule, new ExpressAdapter(expressApp));
+    app.useLogger(['error', 'warn']);
     await app.listen(0);
     const server = app.getHttpServer() as { address: () => AddressInfo };
     const port = server.address().port;
@@ -268,9 +269,8 @@ describe('AngularSSRModule (static assets with sibling controllers)', () => {
     class CtrlE2EModule {}
 
     const expressApp = express();
-    app = await NestFactory.create(CtrlE2EModule, new ExpressAdapter(expressApp), {
-      logger: ['error', 'warn'],
-    });
+    app = await NestFactory.create(CtrlE2EModule, new ExpressAdapter(expressApp));
+    app.useLogger(['error', 'warn']);
     await app.listen(0);
     const server = app.getHttpServer() as { address: () => AddressInfo };
     const port = server.address().port;
@@ -361,9 +361,8 @@ describe('AngularSSRModule (consumer-shape reproduction)', () => {
     }
 
     const expressApp = express();
-    app = await NestFactory.create(ConsumerShapeModule, new ExpressAdapter(expressApp), {
-      logger: ['error', 'warn'],
-    });
+    app = await NestFactory.create(ConsumerShapeModule, new ExpressAdapter(expressApp));
+    app.useLogger(['error', 'warn']);
     await app.listen(0);
     const server = app.getHttpServer() as { address: () => AddressInfo };
     const port = server.address().port;
@@ -434,7 +433,8 @@ class E2ERedirectModule {}
 
 describe('AngularSSRModule (response status propagation)', () => {
   const listen = async (moduleClass: unknown): Promise<[INestApplication, string]> => {
-    const app = await NestFactory.create(moduleClass as never, { logger: ['error', 'warn'] });
+    const app = await NestFactory.create(moduleClass as never);
+    app.useLogger(['error', 'warn']);
     await app.listen(0);
     const server = app.getHttpServer() as { address: () => AddressInfo };
     return [app, `http://127.0.0.1:${String(server.address().port)}`];

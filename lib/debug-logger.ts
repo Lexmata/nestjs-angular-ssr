@@ -84,27 +84,27 @@ export class DebugLogger {
 
   log(message: unknown, ...optional: unknown[]): void {
     if (this.enabled()) {
-      this.logger.log(message as string, ...(optional as string[]));
+      this.logger.log(message, ...(optional as string[]));
     }
   }
 
   debug(message: unknown, ...optional: unknown[]): void {
     if (this.enabled()) {
-      this.logger.debug(message as string, ...(optional as string[]));
+      this.logger.debug(message, ...(optional as string[]));
     }
   }
 
   verbose(message: unknown, ...optional: unknown[]): void {
     if (this.enabled()) {
-      this.logger.verbose(message as string, ...(optional as string[]));
+      this.logger.verbose(message, ...(optional as string[]));
     }
   }
 
   warn(message: unknown, ...optional: unknown[]): void {
-    this.logger.warn(message as string, ...(optional as string[]));
+    this.logger.warn(message, ...(optional as string[]));
   }
 
   error(message: unknown, ...optional: unknown[]): void {
-    this.logger.error(message as string, ...(optional as string[]));
+    this.logger.error(message, ...(optional as string[]));
   }
 }

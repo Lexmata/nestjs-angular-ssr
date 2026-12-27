@@ -21,7 +21,7 @@ describe('NestCacheStorage', () => {
   beforeEach(() => {
     // cache-manager v7 returns a bare `Cache` instance; that matches the
     // token @nestjs/cache-manager re-exports.
-    cache = createCache() as unknown as Cache;
+    cache = createCache();
     storage = new NestCacheStorage(cache);
   });
 

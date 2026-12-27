@@ -32,22 +32,20 @@ describe('UrlCacheKeyGenerator', () => {
           hostname: undefined,
           originalUrl: '/page',
           url: '/page',
-        } as unknown as Partial<Request>),
+        }),
       );
       expect(key).toBe('GET localhost/page');
     });
 
     it('falls back to url when originalUrl is missing', () => {
       const key = generator.generateCacheKey(
-        make({ originalUrl: undefined, url: '/fallback-page' } as unknown as Partial<Request>),
+        make({ originalUrl: undefined, url: '/fallback-page' }),
       );
       expect(key).toBe('GET example.com/fallback-page');
     });
 
     it('uses "/" when neither originalUrl nor url is provided', () => {
-      const key = generator.generateCacheKey(
-        make({ originalUrl: undefined, url: undefined } as unknown as Partial<Request>),
-      );
+      const key = generator.generateCacheKey(make({ originalUrl: undefined, url: undefined }));
       expect(key).toBe('GET example.com/');
     });
 
@@ -83,16 +81,12 @@ describe('UrlCacheKeyGenerator', () => {
     });
 
     it('uppercases the method for consistency', () => {
-      const key = generator.generateCacheKey(
-        make({ method: 'get' } as unknown as Partial<Request>),
-      );
+      const key = generator.generateCacheKey(make({ method: 'get' }));
       expect(key).toBe('GET example.com/products/123');
     });
 
     it('defaults to GET when method is missing', () => {
-      const key = generator.generateCacheKey(
-        make({ method: undefined } as unknown as Partial<Request>),
-      );
+      const key = generator.generateCacheKey(make({ method: undefined }));
       expect(key).toBe('GET example.com/products/123');
     });
 

@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "build": "pnpm build:angular && pnpm build:nest",
-    "build:angular": "cd angular && ng build",
+    "build:angular": "pnpm --dir angular build",
     "build:nest": "nest build",
     "start": "node dist/main.js",
     "start:dev": "nest start --watch",

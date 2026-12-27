@@ -3,6 +3,7 @@ import { AngularSSRMiddleware } from './angular-ssr.middleware';
 import type { AngularSSRService } from './angular-ssr.service';
 import type { AngularSSRModuleOptions } from './interfaces';
 import type { NextFunction, Request, Response } from 'express';
+import type { Mock } from 'vitest';
 
 const createMockRequest = (overrides: Partial<Request> = {}): Request =>
   ({
@@ -24,7 +25,7 @@ const createMockResponse = (overrides: Partial<Response> = {}): Response =>
 describe('AngularSSRMiddleware', () => {
   let middleware: AngularSSRMiddleware;
   let mockSSRService: {
-    render: ReturnType<typeof vi.fn>;
+    render: Mock<AngularSSRService['render']>;
     isDisabled: ReturnType<typeof vi.fn>;
   };
   let mockOptions: AngularSSRModuleOptions;
@@ -349,7 +350,7 @@ describe('AngularSSRMiddleware', () => {
       const request = createMockRequest({
         originalUrl: undefined,
         url: '/fallback-route',
-      } as unknown as Partial<Request>);
+      });
       const response = createMockResponse();
 
       mockSSRService.render.mockResolvedValue('<html></html>');
